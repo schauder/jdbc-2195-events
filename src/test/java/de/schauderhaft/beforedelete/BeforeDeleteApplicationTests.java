@@ -22,7 +22,7 @@ class BeforeDeleteApplicationTests {
 		user.email = "jens@company.com";
 		user.password = "wonttellyou";
 		userRepository.save(user);
-		userRepository.delete(user);
+		userRepository.deleteByUserId(user.userId);
 
 		assertThat(listener.log).hasSize(2);
 		assertThat(listener.log.get(0)).startsWith("save");
